@@ -19,10 +19,11 @@ import {
 
 import "./App.css";
 
-const BASE = "http://127.0.0.1:8000";
+const BASE = "";
+const gestureSessionId = crypto.randomUUID();
 
 const api = axios.create({
-  baseURL: BASE
+  baseURL: BASE, headers: { "X-Gesture-Session": gestureSessionId }
 });
 
 const pages = [
@@ -179,6 +180,7 @@ function frequency(rows, key) {
 }
 
 export default function App() {
+  const [demoMode, setDemoMode] = useState(true);
   const [page, setPage] = useState("Dashboard");
   const [sidebar, setSidebar] = useState(true);
   const [online, setOnline] = useState(false);
@@ -239,6 +241,7 @@ export default function App() {
   const pageRef = useRef(page);
   const captureRef = useRef(null);
   const cameraPendingRef = useRef(false);
+  const lastGestureRef = useRef({ text: "", time: 0 });
 
   function showError(err) {
     const detail = err?.response?.data?.detail;
@@ -260,6 +263,7 @@ export default function App() {
         api.get("/api/history")
       ]);
 
+      setDemoMode(sys.headers["x-omnivision-demo"] === "1");
       setSystem(sys.data);
       setAnalytics(stats.data);
       setHistory(records.data.history);
@@ -364,17 +368,44 @@ export default function App() {
     }
   }
 
-  async function speak(text, selectedRate = rate) {
+    async function speak(text, selectedRate = rate) {
     if (!text) return;
 
     try {
-      const r = await api.post("/api/voice/speak", {
-        text: String(text).slice(0, 2000),
-        rate: selectedRate,
-        volume
-      });
+      if (!("speechSynthesis" in window)) {
+        throw new Error(
+          "Speech synthesis is not supported by this browser."
+        );
+      }
 
-      setNotice(r.data.message);
+      window.speechSynthesis.cancel();
+
+      const speech = new SpeechSynthesisUtterance(
+        String(text).slice(0, 2000)
+      );
+
+      speech.lang = "en-IN";
+      speech.rate = Math.max(
+        0.5,
+        Math.min(2, selectedRate / 165)
+      );
+
+      speech.volume = volume;
+      speech.pitch = 1;
+
+      speech.onerror = (event) => {
+        if (
+          event.error !== "canceled" &&
+          event.error !== "interrupted"
+        ) {
+          setError("Speech playback failed: " + event.error);
+        }
+      };
+
+      window.speechSynthesis.speak(speech);
+
+      setError("");
+      setNotice("Speaking on your device.");
 
     } catch (err) {
       showError(err);
@@ -460,6 +491,7 @@ export default function App() {
     if (cameraPendingRef.current || runningRef.current) return;
 
     cameraPendingRef.current = true;
+    lastGestureRef.current = { text: "", time: 0 };
     setError("");
 
     const generation = ++generationRef.current;
@@ -544,7 +576,7 @@ export default function App() {
             endpoint = "/api/gestures/frame";
 
             form.append("swap", swap);
-            form.append("voice", gestureVoice);
+            form.append("voice", false);
             form.append("rate", rate);
             form.append("volume", volume);
           } else {
@@ -563,24 +595,37 @@ export default function App() {
 
           if (mode === "Hand Gestures") {
             setGestureSnapshot(data);
+            if (gestureVoice) {
+              const text = data.combined || (data.hands || []).filter(h => h.gesture !== 'Custom Gesture').map(h => h.hand + ' hand, ' + h.gesture).join(', ');
+              const now = Date.now();
+              if (!text) {
+                lastGestureRef.current.text = '';
+              } else if (text !== lastGestureRef.current.text && now - lastGestureRef.current.time >= 2500) {
+                lastGestureRef.current = { text, time: now };
+                speak(text);
+              }
+            }
+
             setGestureHistory(data.history || []);
           } else {
             setDetections(data.detections || []);
             setDetectionAvailable(true);
           }
 
-          timerRef.current = setTimeout(processFrame, 100);
+          timerRef.current = setTimeout(processFrame, 300);
 
         } catch (err) {
-          if (generation === generationRef.current) {
-            showError(err);
-            stopCamera();
+          if (!runningRef.current || generation !== generationRef.current) return;
+          if (err?.response?.status === 429) {
+            setNotice('AI is busy. Retrying automatically...');
+            timerRef.current = setTimeout(processFrame, 2000);
+            return;
           }
+          showError(err);
+          stopCamera();
         }
       }
-
       processFrame();
-
     } catch (err) {
       showError(err);
       stopCamera();
@@ -765,7 +810,7 @@ export default function App() {
       }
 
       if (data.action === "stop_speech") {
-        await api.post("/api/voice/stop");
+        window.speechSynthesis.cancel();
       } else if (autoSpeak || data.action === "repeat") {
         await speak(data.response, nextRate);
       }
@@ -976,10 +1021,10 @@ export default function App() {
           </div>
         </div>
 
-        <div className="version">VERSION 5.0</div>
+        <div className="version">{demoMode ? "GUEST DEMO MODE" : "VERSION 5.0"}</div>
 
         <nav>
-          {pages.map(([name, Icon]) => (
+          {pages.filter(([name]) => !demoMode || !["History","Advanced Analytics","Gesture Analytics","Analytics","System Information"].includes(name)).map(([name, Icon]) => (
             <button
               key={name}
               className={`nav-button ${page === name ? "active" : ""}`}
@@ -1228,7 +1273,7 @@ export default function App() {
                       <Volume2 size={17} /> Speak Gesture
                     </button>
 
-                    <button disabled={cameraOn || busy} onClick={saveGestures}>
+                    <button disabled={demoMode || cameraOn || busy} onClick={saveGestures}>
                       Save Gesture History
                     </button>
                   </div>
@@ -1256,7 +1301,7 @@ export default function App() {
               <Panel title="Upload Image">
                 {uploadBox}
                 {confidenceControl}
-                {saveOption}
+                {!demoMode && saveOption}
 
                 <button
                   disabled={busy || !file}
@@ -1312,7 +1357,7 @@ export default function App() {
               <Panel title="Document Input">
                 {uploadBox}
                 {confidenceControl}
-                {saveOption}
+                {!demoMode && saveOption}
 
                 <button
                   disabled={busy || !file}
@@ -1383,7 +1428,7 @@ export default function App() {
                   onChange={e => setCommand(e.target.value)}
                 />
 
-                {saveOption}
+                {!demoMode && saveOption}
 
                 <button disabled={busy} onClick={() => executeCommand()}>
                   <Play size={17} /> Execute Command
@@ -1473,7 +1518,7 @@ export default function App() {
                   </select>
                 </label>
 
-                {saveOption}
+                {!demoMode && saveOption}
               </Panel>
 
               <Panel title="Ask Visual AI">
@@ -1785,7 +1830,7 @@ export default function App() {
                 <button
                   className="danger"
                   onClick={() => runTask(async () => {
-                    await api.post("/api/voice/stop");
+                    window.speechSynthesis.cancel();
                     setNotice("Pending speech cleared.");
                   })}
                 >
@@ -1795,7 +1840,7 @@ export default function App() {
             </Panel>
 
             <Panel title="Privacy and Memory">
-              {saveOption}
+              {!demoMode && saveOption}
 
               <p className="muted">
                 History is optional. Raw camera images and audio

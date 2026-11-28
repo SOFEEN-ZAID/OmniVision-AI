@@ -619,3 +619,43 @@ app.include_router(gesture_router)
 from api_advanced import router as advanced_router
 
 app.include_router(advanced_router)
+
+
+# ==========================================
+# DAY 7 - PRODUCTION FRONTEND HOSTING
+# ==========================================
+
+from pathlib import Path
+from fastapi.staticfiles import StaticFiles
+
+FRONTEND_DIST = (
+    Path(__file__).resolve().parent
+    / "frontend"
+    / "dist"
+)
+
+if (FRONTEND_DIST / "index.html").is_file():
+
+    app.mount(
+        "/",
+        StaticFiles(
+            directory=str(FRONTEND_DIST),
+            html=True
+        ),
+        name="frontend"
+    )
+
+    print("Production frontend is ready.")
+
+else:
+
+    print("Frontend build not found.")
+    print("Run npm run build inside frontend.")
+
+# ==========================================
+# DAY 7 - DEPLOYMENT SECURITY
+# ==========================================
+
+from deployment_security import DeploymentSecurityMiddleware
+
+app.add_middleware(DeploymentSecurityMiddleware)

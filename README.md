@@ -9,25 +9,44 @@
 ![SQLite](https://img.shields.io/badge/SQLite-Database-blue)
 ![YOLO](https://img.shields.io/badge/YOLO-11-purple)
 ![CUDA](https://img.shields.io/badge/CUDA-Supported-green)
-![Version](https://img.shields.io/badge/Version-6.0-orange)
+![Tailscale](https://img.shields.io/badge/Deployment-Private_HTTPS-blue)
+![Version](https://img.shields.io/badge/Version-7.0-orange)
 
 ## 📌 Project Overview
 
-OmniVision AI is an advanced full-stack multimodal artificial intelligence platform that combines computer vision, object detection, hand gesture recognition, optical character recognition, speech recognition, voice assistance and visual intelligence into a single interactive application.
+OmniVision AI is a full-stack multimodal artificial intelligence platform combining computer vision, object detection, hand gesture recognition, optical character recognition, speech recognition, voice assistance and visual intelligence.
 
-The platform uses local AI models, GPU acceleration, a modern React dashboard, FastAPI REST APIs and SQLite database integration.
+The platform integrates local AI models, GPU acceleration, a modern React dashboard, FastAPI REST APIs and SQLite database management.
+
+Version 7.0 introduces private HTTPS deployment, mobile browser compatibility, password-protected guest access and one-click hosting using Tailscale.
+
+## 🌟 Project Highlights
+
+| Feature | Capability |
+|---|---|
+| Object Detection | 80 object classes |
+| Gesture Recognition | 21 predefined gestures |
+| Voice Assistant | 62 predefined commands |
+| Dashboard | 13 personal-mode modules |
+| Visual Intelligence | SmolVLM 500M |
+| GPU Acceleration | NVIDIA CUDA |
+| Database | SQLite |
+| Deployment | Private HTTPS |
+| Device Testing | Windows laptop and iPhone |
+| Application Modes | Personal and Guest |
 
 ## 🎯 Project Objectives
 
 - Develop a unified multimodal AI platform.
 - Perform real-time object detection.
-- Recognize hand gestures and count fingers.
+- Recognize static and dynamic hand gestures.
 - Extract text from images and documents.
 - Enable intelligent voice interaction.
 - Understand images using a vision-language model.
-- Monitor hardware and AI model performance.
+- Monitor hardware and AI performance.
 - Store and analyze AI-generated results.
-- Provide an interactive and user-friendly dashboard.
+- Provide private access across authorized devices.
+- Demonstrate full-stack AI application development.
 
 ## 🚀 Key Features
 
@@ -35,17 +54,16 @@ The platform uses local AI models, GPU acceleration, a modern React dashboard, F
 
 - YOLO11 object detection.
 - Supports 80 object classes.
-- Live camera detection.
-- Uploaded image detection.
-- Object confidence scores.
+- Live camera and uploaded image detection.
 - Bounding box visualization.
+- Object confidence scores.
 - Adjustable confidence threshold.
 - CPU and CUDA support.
 
 ### 2. Document OCR
 
 - EasyOCR text recognition.
-- Extract text from uploaded images.
+- Text extraction from images.
 - Document text visualization.
 - Word, character and line counting.
 - Confidence score analysis.
@@ -59,18 +77,19 @@ The platform uses local AI models, GPU acceleration, a modern React dashboard, F
 - Left and right hand identification.
 - Finger counting.
 - Dynamic gesture recognition.
-- Gesture history and analytics.
-- Voice announcements.
+- Gesture history and analytics in personal mode.
+- Automatic voice announcements.
+- Separate temporary guest gesture sessions.
 
 ### 4. Intelligent Voice Assistant
 
 - Faster-Whisper speech recognition.
-- Supports 62 predefined voice commands.
+- 62 predefined voice commands.
 - Microphone recording.
 - Audio file transcription.
 - Typed commands.
 - Context-aware command processing.
-- Text-to-speech responses.
+- Browser-based speech synthesis.
 - Adjustable speech rate and volume.
 
 ### 5. Multimodal Visual AI
@@ -82,7 +101,7 @@ The platform uses local AI models, GPU acceleration, a modern React dashboard, F
 - Object identification.
 - Environment understanding.
 - Voice-based questions.
-- CPU fallback support.
+- CPU fallback.
 - Visual model memory management.
 
 ### 6. Interactive React Dashboard
@@ -93,8 +112,8 @@ The platform uses local AI models, GPU acceleration, a modern React dashboard, F
 - Live camera integration.
 - Interactive charts.
 - Analysis history.
-- System information.
 - Application settings.
+- Dedicated guest-mode interface.
 
 ### 7. Database Management
 
@@ -104,7 +123,8 @@ The platform uses local AI models, GPU acceleration, a modern React dashboard, F
 - Processing device information.
 - Processing time records.
 - Individual record deletion.
-- History management.
+- Separate personal and demo database paths.
+- Disabled persistent analysis saving in guest mode.
 
 ### 8. Advanced Analytics
 
@@ -133,20 +153,46 @@ The platform uses local AI models, GPU acceleration, a modern React dashboard, F
 - TXT report export.
 - JSON report export.
 - Advanced analytics reports.
+- Available in personal mode.
 
-### 11. One-Click Launcher
+### 11. Private HTTPS Deployment
 
-- Automatic FastAPI startup.
-- Automatic React frontend startup.
+- Tailscale Serve integration.
+- Private access within an authorized network.
+- HTTPS browser access.
+- Password-protected guest mode.
+- Windows and iPhone browser compatibility.
+- Local AI inference on the host laptop.
+- No public router port forwarding required.
+
+### 12. Guest Access Controls
+
+- HTTP Basic authentication over HTTPS.
+- Randomly generated guest password.
+- API endpoint allowlist.
+- Restricted personal reports and history.
+- Upload size validation.
+- Request rate limiting.
+- Concurrent AI request protection.
+- Temporary gesture session separation.
+- Browser-side voice announcements.
+- Disabled persistent guest analysis saving.
+
+### 13. One-Click Launchers
+
+- Personal application launcher.
+- Private guest hosting launcher.
+- Hosting shutdown launcher.
+- Automatic backend startup.
 - Port conflict checking.
-- Automatic browser opening.
-- Windows batch file integration.
+- Backend authentication checks.
+- Random password generation.
 
 ## 🛠️ Technology Stack
 
 | Category | Technology |
 |---|---|
-| Programming Language | Python, JavaScript |
+| Programming Languages | Python, JavaScript |
 | Frontend | React, Vite, CSS |
 | Backend | FastAPI, Uvicorn |
 | Database | SQLite |
@@ -155,15 +201,18 @@ The platform uses local AI models, GPU acceleration, a modern React dashboard, F
 | Gesture Recognition | MediaPipe |
 | OCR | EasyOCR |
 | Speech Recognition | Faster-Whisper |
-| Text-to-Speech | Pyttsx3 |
+| Text-to-Speech | Web Speech API, Pyttsx3 |
 | Visual Intelligence | SmolVLM 500M |
 | Deep Learning | PyTorch |
 | Model Management | Hugging Face Transformers |
 | GPU Acceleration | NVIDIA CUDA |
 | Data Processing | NumPy, Pandas |
-| Data Visualization | Recharts, Plotly |
+| Visualization | Recharts, Plotly |
 | Hardware Monitoring | Psutil |
 | Alternative Interface | Streamlit |
+| Private Networking | Tailscale |
+| Deployment | Tailscale Serve, HTTPS |
+| Authentication | HTTP Basic Authentication |
 | Version Control | Git, GitHub |
 | Development Environment | VS Code |
 
@@ -171,8 +220,10 @@ The platform uses local AI models, GPU acceleration, a modern React dashboard, F
 
 ```mermaid
 flowchart TD
-    A[User Input] --> B[React Dashboard]
-
+    A[Personal User] --> B[React Dashboard]
+    X[Authorized Guest Device] --> Y[Tailscale Private HTTPS]
+    Y --> Z[Guest Authentication and Access Controls]
+    Z --> B
     B --> C[FastAPI Backend]
 
     C --> D[YOLO11 Object Detection]
@@ -182,22 +233,23 @@ flowchart TD
     C --> H[SmolVLM Visual Intelligence]
     C --> I[Voice Assistant]
 
-    I --> J[Text-to-Speech]
-
     D --> K[Analysis Results]
     E --> K
     F --> K
     G --> K
     H --> K
-    J --> K
-
-    K --> L[SQLite Database]
-    L --> M[Advanced Analytics]
-    M --> N[Report Generation]
+    I --> K
 
     K --> B
+    K --> P{Personal Mode?}
+    P -->|Optional Saving| L[SQLite Database]
+    P -->|Guest Mode| Q[No Persistent Analysis Saving]
+
+    L --> M[Advanced Analytics]
+    M --> N[Report Generation]
     M --> B
     N --> B
+    B --> J[Browser Speech Synthesis]
 ```
 
 ## 📂 Project Structure
@@ -214,6 +266,7 @@ OmniVision-AI/
 │   │   └── main.jsx
 │   ├── package.json
 │   ├── package-lock.json
+│   ├── vite.config.js
 │   └── index.html
 │
 ├── models/
@@ -224,6 +277,7 @@ OmniVision-AI/
 ├── api_database.py
 ├── api_gestures.py
 ├── api_advanced.py
+├── deployment_security.py
 ├── object_detector.py
 ├── camera.py
 ├── ocr_engine.py
@@ -239,12 +293,14 @@ OmniVision-AI/
 ├── advanced_analytics.py
 ├── setup_models.py
 ├── start_omnivision.bat
+├── start_private_hosting.bat
+├── stop_private_hosting.bat
 ├── requirements.txt
 ├── README.md
 └── .gitignore
 ```
 
-Model weights, virtual environments, generated databases and build files are excluded from version control.
+Model weights, virtual environments, generated databases and frontend build files are excluded from version control.
 
 ## 💻 System Requirements
 
@@ -256,28 +312,26 @@ Model weights, virtual environments, generated databases and build files are exc
 - Git
 - Visual Studio Code
 - Windows 10 or Windows 11
+- Tailscale for private hosting
 
 ### Recommended Hardware
 
 - Intel Core i5 or equivalent processor.
-- 8 GB RAM or more.
-- 16 GB RAM recommended for multimodal workloads.
+- Minimum 8 GB RAM recommended.
+- 16 GB RAM preferred for multimodal workloads.
 - NVIDIA CUDA-compatible GPU recommended.
 - Webcam or external camera.
 - Microphone and speakers.
 - Sufficient storage for AI models.
 
-CPU-based operation is supported by several modules, although processing may be slower.
+Several modules support CPU-based operation, although processing may be slower.
 
 ## ⚙️ Installation Guide
 
 ### Step 1: Clone the Repository
 
-```bash
+```cmd
 git clone https://github.com/SOFEEN-ZAID/OmniVision-AI.git
-```
-
-```bash
 cd OmniVision-AI
 ```
 
@@ -307,17 +361,12 @@ For compatible NVIDIA GPUs:
 python -m pip install torch==2.7.1 torchvision==0.22.1 --index-url https://download.pytorch.org/whl/cu126
 ```
 
-Systems without a compatible NVIDIA GPU require a suitable CPU installation of PyTorch and corresponding dependency adjustments.
+CPU-only systems require a suitable CPU installation of PyTorch and corresponding dependency adjustments.
 
 ### Step 6: Install Python Dependencies
 
 ```cmd
 python -m pip install -r requirements.txt
-```
-
-Verify the installation:
-
-```cmd
 python -m pip check
 ```
 
@@ -327,29 +376,20 @@ The requirements file reflects the original Windows CUDA development environment
 
 ```cmd
 cd frontend
-```
-
-```cmd
 npm ci
-```
-
-```cmd
+npm run build
 cd ..
 ```
 
-## 🤖 AI Model Setup
-
-AI model weights are excluded from GitHub because of their large file sizes.
-
-Download the required MediaPipe hand landmarker model by running:
+### Step 8: Download Required Models
 
 ```cmd
 python setup_models.py
 ```
 
-The script automatically creates the models directory and downloads the required model if it does not already exist.
+The script downloads the required MediaPipe hand landmarker model if it does not already exist.
 
-The model is stored at:
+Model location:
 
 ```text
 models/hand_landmarker.task
@@ -362,13 +402,13 @@ The following models may download automatically during their first use:
 - Faster-Whisper
 - SmolVLM 500M
 
-An internet connection is required for initial model downloads.
+An internet connection is required for initial model downloads. AI inference can run locally after model setup.
 
-After the required models have been downloaded, AI inference can run locally.
+## ▶️ Running the Application
 
-## ▶️ Run the Application
+### Method 1: Personal Mode
 
-### Method 1: One-Click Launcher
+Ensure private hosting is disabled and the guest backend is stopped.
 
 Double-click:
 
@@ -376,42 +416,31 @@ Double-click:
 start_omnivision.bat
 ```
 
-Alternatively, run:
-
-```cmd
-start_omnivision.bat
-```
-
-The launcher starts the backend and frontend and opens the dashboard in your browser.
+The launcher starts the backend and frontend and opens the dashboard.
 
 ### Method 2: Manual Startup
 
-Open the first terminal and start the backend:
+Start the backend:
 
 ```cmd
 venv\Scripts\activate
-```
-
-```cmd
 python -m uvicorn main:app --host 127.0.0.1 --port 8000
 ```
 
-Open a second terminal and start the frontend:
+Open a second terminal:
 
 ```cmd
 cd frontend
-```
-
-```cmd
 npm run dev
 ```
 
-### Application URLs
+### Local Application URLs
 
 | Service | URL |
 |---|---|
 | React Dashboard | http://localhost:5173 |
 | FastAPI Backend | http://127.0.0.1:8000 |
+| Production Dashboard | http://127.0.0.1:8000/index.html |
 | Swagger Documentation | http://127.0.0.1:8000/docs |
 | ReDoc Documentation | http://127.0.0.1:8000/redoc |
 
@@ -421,7 +450,109 @@ npm run dev
 python -m streamlit run app.py
 ```
 
-Avoid running heavy AI inference simultaneously in both interfaces on systems with limited RAM or GPU memory.
+Avoid running heavy AI inference simultaneously in multiple interfaces on systems with limited RAM or GPU memory.
+
+## 🌐 Private Hosting
+
+OmniVision AI supports private laptop-based hosting through Tailscale Serve.
+
+The AI models execute on the host laptop, while authorized devices access the application through their browsers.
+
+### Hosting Requirements
+
+- Tailscale installed and connected.
+- Authorized private network access.
+- HTTPS enabled for Tailscale Serve.
+- Production frontend built successfully.
+- Host laptop switched on and awake.
+- Sufficient available system memory.
+
+### Start Private Hosting
+
+Stop any existing personal-mode backend before launching guest mode.
+
+Double-click:
+
+```text
+start_private_hosting.bat
+```
+
+The launcher:
+
+1. Checks required files and dependencies.
+2. Resets existing Serve configuration.
+3. Checks backend port availability.
+4. Enables guest mode.
+5. Generates a random guest password.
+6. Starts the FastAPI backend.
+7. Verifies authentication.
+8. Starts private HTTPS hosting.
+
+If the backend needs additional startup time, select Retry.
+
+Use the HTTPS address displayed by Tailscale and append:
+
+```text
+/index.html
+```
+
+Sign in using the generated guest credentials.
+
+Keep the password and private hosting address confidential.
+
+### Mobile Access
+
+Authorized mobile devices can access the application using a compatible browser while connected to the private Tailscale network.
+
+Camera and microphone permissions may be required.
+
+The application has been functionally tested on an iPhone using Safari.
+
+### Stop Private Hosting
+
+Run:
+
+```text
+stop_private_hosting.bat
+```
+
+Verify that hosting has stopped:
+
+```cmd
+tailscale serve status
+```
+
+Expected result:
+
+```text
+No serve config
+```
+
+Close the guest backend window before starting personal mode.
+
+Never expose the personal-mode backend through Tailscale Serve or a public tunnel.
+
+## 🔐 Personal Mode vs Guest Mode
+
+| Feature | Personal | Guest |
+|---|---|---|
+| Dashboard | Yes | Yes |
+| Live Camera | Yes | Yes |
+| Image Detection | Yes | Yes |
+| Document OCR | Yes | Yes |
+| Hand Gestures | Yes | Yes |
+| Voice Assistant | Yes | Yes |
+| Visual AI | Yes | Yes |
+| Settings | Yes | Yes |
+| Persistent History | Optional | Disabled |
+| Gesture Analytics | Yes | Restricted |
+| Advanced Analytics | Yes | Restricted |
+| Report Downloads | Yes | Restricted |
+| System Information Page | Yes | Hidden |
+| Password Authentication | No | Yes |
+| Private HTTPS Hosting | Not intended | Yes |
+
+Guest mode may still expose limited system metadata required by the dashboard.
 
 ## 📊 Dashboard Modules
 
@@ -491,6 +622,8 @@ Avoid running heavy AI inference simultaneously in both interfaces on systems wi
 - Speak slower
 - Repeat last response
 
+Some commands are restricted or have limited functionality in guest mode.
+
 ## 🔗 REST API Endpoints
 
 ### Core APIs
@@ -502,9 +635,10 @@ Avoid running heavy AI inference simultaneously in both interfaces on systems wi
 | POST | /api/ocr | Document OCR |
 | POST | /api/transcribe | Speech recognition |
 | POST | /api/voice/command | Voice command processing |
-| POST | /api/voice/speak | Text-to-speech |
+| POST | /api/voice/speak | Server text-to-speech |
 | GET | /api/voice/commands | Supported commands |
 | POST | /api/gestures/frame | Gesture recognition |
+| POST | /api/gestures/reset | Reset gesture session |
 | GET | /api/gestures/supported | Supported gestures |
 | POST | /api/visual/analyze | Visual intelligence |
 | GET | /api/visual/status | Visual model status |
@@ -530,6 +664,8 @@ Avoid running heavy AI inference simultaneously in both interfaces on systems wi
 | GET | /api/reports/json |
 | GET | /api/reports/txt/{id} |
 
+Guest mode restricts API access using an endpoint allowlist. Advanced analytics and report endpoints are not available to guests.
+
 ## 📈 Performance and Testing
 
 ### Development Environment
@@ -540,7 +676,7 @@ Avoid running heavy AI inference simultaneously in both interfaces on systems wi
 | Python | 3.12.10 |
 | GPU | NVIDIA GeForce GTX 1650 Ti |
 | GPU Memory | 4 GB |
-| Available System RAM | 7.78 GB total |
+| System RAM | 7.78 GB total |
 | Logical CPU Cores | 8 |
 | PyTorch | 2.7.1+cu126 |
 | CUDA Available | Yes |
@@ -552,30 +688,86 @@ Avoid running heavy AI inference simultaneously in both interfaces on systems wi
 | Object Detection | 9.34 seconds |
 | Visual AI | 31.67 seconds |
 
-These are individual recorded analyses, not comprehensive performance benchmarks. Processing times depend on model loading, hardware, image size and available memory.
+These are individual recorded analyses, not comprehensive performance benchmarks.
 
-### Frontend Build Results
+Processing times depend on model loading, hardware, image size and available memory.
 
-- Production build: Successful
-- Modules transformed: 2,814
-- Build time: 3.75 seconds
-- JavaScript bundle: 784.70 kB
-- Gzip size: 231.11 kB
+### Latest Recorded Frontend Build
 
-Future frontend optimization may include code splitting to reduce the initial bundle size.
+| Metric | Result |
+|---|---|
+| Production Build | Successful |
+| Modules Transformed | 2,814 |
+| Build Time | 3.03 seconds |
+| JavaScript Bundle | 785.72 kB |
+| Gzip Size | 231.53 kB |
+
+Future frontend optimization may include code splitting.
+
+### Guest Mode Testing
+
+| Test | Observed Result |
+|---|---|
+| Unauthenticated API request | HTTP 401 |
+| Authenticated health request | HTTP 200 |
+| Restricted report request | HTTP 403 |
+| Empty image upload | HTTP 400 |
+| Invalid image upload | HTTP 400 |
+| Oversized upload | HTTP 413 |
+| Concurrent AI requests | HTTP 200 / 429 / 429 |
+| Separate gesture processors | Passed |
+| Separate gesture histories | Passed |
+| Individual session reset | Passed |
+
+Session separation was verified through direct processor tests. These results do not constitute a comprehensive security audit.
+
+### Cross-Device Functional Testing
+
+| Feature | Laptop | iPhone |
+|---|---|---|
+| Private HTTPS Dashboard | Passed | Passed |
+| Live Camera | Passed | Passed |
+| Image Detection | Passed | Passed |
+| Document OCR | Passed | Passed |
+| Hand Gestures | Passed | Passed |
+| Voice Announcements | Passed | Passed |
+| Voice Assistant | Passed | Passed |
+| Visual AI | Passed | Passed |
+
+Results are based on manual developer testing.
 
 ## 🔒 Privacy and Security
 
+Version 7.0 introduces additional controls for private demonstrations:
+
 - Local AI inference after model setup.
-- Optional analysis history storage.
+- Private HTTPS networking.
+- Password-protected guest access.
+- Random password generation.
+- Restricted guest API endpoints.
+- Separate personal and demo database paths.
+- Disabled persistent guest analysis saving.
+- Temporary gesture session separation.
+- Image and audio upload limits.
+- Request rate limiting.
+- Concurrent AI request protection.
+- No-cache response headers.
 - Private databases excluded from GitHub.
-- Model weights excluded from version control.
-- Environment secrets excluded through .gitignore.
+- Environment secrets excluded from version control.
 - Localhost-based backend operation.
 
-The application is designed for local, single-user use. Authentication and additional security controls are required before public deployment.
+### Security Limitations
 
-## ⚠️ Limitations
+- Guest authentication uses shared credentials rather than individual accounts.
+- Gesture session identifiers are not individual authentication credentials.
+- Temporary session information may remain in memory until cleanup.
+- Upload protections are not a complete streaming-body security solution.
+- Browser speech services may depend on the device or external services.
+- The application has not undergone an independent security audit.
+- Private hosting is intended for trusted, authorized users only.
+- Public internet deployment is not supported by the current security design.
+
+## ⚠️ General Limitations
 
 - AI predictions may occasionally be inaccurate.
 - Visual AI responses may contain incorrect information.
@@ -585,7 +777,10 @@ The application is designed for local, single-user use. Authentication and addit
 - Initial model loading may take additional time.
 - Heavy AI workloads require sufficient RAM and GPU memory.
 - Memory cleanup does not guarantee faster inference.
-- The application is not designed for safety-critical decisions.
+- Network latency affects remote camera processing.
+- The host laptop must remain awake during hosting.
+- One active AI user is recommended on the tested hardware.
+- The application is not intended for safety-critical decisions.
 
 ## 🔮 Future Scope
 
@@ -595,24 +790,28 @@ The application is designed for local, single-user use. Authentication and addit
 - Improved dynamic gesture recognition.
 - Sign language translation.
 - Advanced vision-language models.
-- Mobile application integration.
+- Dedicated mobile application.
 - Docker containerization.
-- Cloud deployment.
-- User authentication.
+- Individual user authentication.
+- Role-based access control.
+- Improved session management.
 - Automated regression testing.
+- Independent security testing.
 - Frontend code splitting.
-- Comprehensive model performance benchmarking.
+- Comprehensive performance benchmarking.
+- Production cloud deployment after security improvements.
 
 ## 📅 Development Roadmap
 
-| Day | Development Stage |
-|---|---|
-| Day 1 | YOLO11 Object Detection |
-| Day 2 | OCR and Hand Gesture Recognition |
-| Day 3 | Intelligent Voice Assistant |
-| Day 4 | Multimodal Visual Intelligence |
-| Day 5 | React, FastAPI and SQLite Integration |
-| Day 6 | Advanced Analytics, Optimization and Documentation |
+| Day | Development Stage | Status |
+|---|---|---|
+| Day 1 | YOLO11 Object Detection | Completed |
+| Day 2 | OCR and Hand Gesture Recognition | Completed |
+| Day 3 | Intelligent Voice Assistant | Completed |
+| Day 4 | Multimodal Visual Intelligence | Completed |
+| Day 5 | React, FastAPI and SQLite | Completed |
+| Day 6 | Advanced Analytics and Optimization | Completed |
+| Day 7 | Private Hosting and Mobile Testing | Functionally Tested |
 
 ## 👨‍💻 Developer
 
@@ -635,12 +834,28 @@ GitHub: https://github.com/SOFEEN-ZAID
 - React
 - Streamlit
 - NVIDIA CUDA
+- Tailscale
 
 ## ⭐ Project Status
 
-OmniVision AI Version 6.0
+**OmniVision AI — Version 7.0**
 
-Developed as an academic and AIML portfolio project demonstrating the integration of computer vision, speech recognition, multimodal artificial intelligence and full-stack development.
+Developed as an academic and AIML portfolio project demonstrating:
+
+- Artificial Intelligence
+- Machine Learning
+- Deep Learning
+- Computer Vision
+- Multimodal AI
+- Speech Recognition
+- Full-Stack Development
+- REST API Development
+- Database Management
+- GPU Acceleration
+- Private Application Deployment
+- Cross-Device Compatibility
+
+The application has passed manual functional testing on a Windows laptop and iPhone.
 
 ---
 

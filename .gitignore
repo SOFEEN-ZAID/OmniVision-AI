@@ -61,3 +61,6 @@ day*_dependencies.txt
 .DS_Store
 Thumbs.db
 *.log
+# Deployment development backups
+*.bak
+*.jsx.*-backup

@@ -6,10 +6,21 @@ from pathlib import Path
 from datetime import datetime, timezone
 
 
+
+import os
+from pathlib import Path
+
+DEMO_MODE = os.getenv("OMNIVISION_DEMO", "0") == "1"
+
 DB_PATH = (
     Path(__file__).resolve().parent
-    / "omnivision.db"
+    / (
+        "omnivision_demo.db"
+        if DEMO_MODE
+        else "omnivision.db"
+    )
 )
+
 
 
 def get_connection():
@@ -57,7 +68,8 @@ def save_analysis(
     device="CPU",
     processing_time=0
 ):
-
+    if DEMO_MODE:
+           return None
     timestamp = datetime.now(
         timezone.utc
     ).isoformat(timespec="seconds")
@@ -93,6 +105,8 @@ def save_analysis(
 
 
 def get_history(module=None, limit=200):
+    if DEMO_MODE:
+        return []
 
     limit = max(1, min(1000, int(limit)))
 
@@ -159,6 +173,14 @@ def clear_history():
 
 def get_analytics():
 
+    if DEMO_MODE:
+        return {
+            "total": 0,
+            "average_time": 0,
+            "modules": [],
+            "devices": [],
+            "timeline": []
+        }
     with get_connection() as conn:
 
         summary = conn.execute("""

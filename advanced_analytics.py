@@ -6,7 +6,7 @@ from pathlib import Path
 from collections import Counter
 from datetime import datetime
 
-DB_PATH = Path(__file__).parent / "omnivision.db"
+from api_database import DB_PATH
 
 
 def get_advanced_analytics():

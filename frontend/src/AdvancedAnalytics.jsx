@@ -22,7 +22,7 @@ import {
   Cell
 } from "recharts";
 
-const BASE = "http://127.0.0.1:8000";
+const BASE = "";
 
 const COLORS = [
   "#818cf8",
