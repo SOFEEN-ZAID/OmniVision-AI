@@ -1,0 +1,63 @@
+
+# Python environments
+venv/
+myenv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Node.js
+node_modules/
+dist/
+
+# AI models
+models/
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.task
+*.bin
+
+# Databases
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Private data
+captures/
+reports/
+recordings/
+uploads/
+*.wav
+*.mp3
+*.webm
+
+# Secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Backups
+day*_backup/
+*_backup.py
+*_backup.txt
+app_before_*.py
+day*_dependencies.txt
+
+# IDE
+.vscode/
+.idea/
+
+# System files
+.DS_Store
+Thumbs.db
+*.log

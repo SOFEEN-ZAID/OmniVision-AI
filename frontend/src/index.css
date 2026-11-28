@@ -1,0 +1,139 @@
+:root {
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    color: #f1f5f9;
+    background: #080d19;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    color-scheme: dark;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button,
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 16px;
+    background: #4f46e5;
+    color: #fff;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+}
+
+button:hover,
+.button:hover {
+    background: #6366f1;
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+button.secondary {
+    background: #253149;
+    color: #e2e8f0;
+    border-color: #334155;
+}
+
+button.secondary:hover {
+    background: #334155;
+}
+
+button.danger {
+    background: #991b1b;
+    color: #fecaca;
+}
+
+button.danger:hover {
+    background: #b91c1c;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: #cbd5e1;
+    font-size: 13px;
+    margin: 15px 0;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    background: #0b1220;
+    color: #f1f5f9;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    outline: none;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: #818cf8;
+}
+
+input[type="range"] {
+    accent-color: #818cf8;
+    padding: 0;
+}
+
+input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #6366f1;
+}
+
+.check-label {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+textarea {
+    resize: vertical;
+    line-height: 1.6;
+}
+
+p {
+    line-height: 1.6;
+}
+
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0b1220;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 10px;
+}
