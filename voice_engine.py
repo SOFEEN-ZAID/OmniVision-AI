@@ -5,8 +5,13 @@ import time
 import queue
 import threading
 import subprocess
-import pyttsx3
+import os
+import platform
 
+SERVER_SPEECH_ENABLED = (
+    platform.system() == "Windows"
+    and os.getenv("OMNIVISION_BROWSER_SPEECH", "0") != "1"
+)
 from pathlib import Path
 from functools import lru_cache
 from faster_whisper import WhisperModel
@@ -134,6 +139,9 @@ engine.stop()
 
 
 def speak_now(text, rate=165, volume=1.0):
+
+    if not SERVER_SPEECH_ENABLED:
+        return
 
     text = str(text).strip()[:2000]
 
@@ -341,6 +349,9 @@ def announce(
     cooldown=4
 ):
 
+    if not SERVER_SPEECH_ENABLED:
+        return False
+
     return get_announcer().announce(
         text,
         rate,
@@ -348,10 +359,10 @@ def announce(
         cooldown
     )
 
-
 def clear_announcements():
 
-    get_announcer().clear_pending()
+    if SERVER_SPEECH_ENABLED:
+        get_announcer().clear_pending()
 
 
 # =========================

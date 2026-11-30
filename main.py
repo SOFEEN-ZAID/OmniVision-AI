@@ -636,6 +636,10 @@ FRONTEND_DIST = (
 
 if (FRONTEND_DIST / "index.html").is_file():
 
+    from auth_routes import router as auth_router
+
+    app.include_router(auth_router)
+    
     app.mount(
         "/",
         StaticFiles(

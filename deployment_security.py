@@ -1,4 +1,5 @@
 
+from auth_routes import auth, COOKIE_NAME
 import asyncio
 import time
 from collections import deque
@@ -23,6 +24,10 @@ class DeploymentSecurityMiddleware(BaseHTTPMiddleware):
 
         self.username = os.getenv("OMNIVISION_USERNAME", "")
         self.password = os.getenv("OMNIVISION_PASSWORD", "")
+
+        self.local_session_mode = (
+            os.getenv("OMNIVISION_LOCAL_SESSION", "0") == "1"
+        )
 
         self.ai_lock = asyncio.Lock()
         self.request_times = deque()
@@ -75,6 +80,19 @@ class DeploymentSecurityMiddleware(BaseHTTPMiddleware):
         if not self.demo_mode:
             return await call_next(request)
 
+                # Local authentication endpoint testing
+        if (
+            request.client is not None
+            and request.client.host == "127.0.0.1"
+            and request.headers.get("host") == "127.0.0.1:8000"
+            and (request.method, request.url.path) in {
+                ("POST", "/api/auth/login"),
+                ("GET", "/api/auth/status"),
+                ("POST", "/api/auth/logout"),
+            }
+        ):
+            return await call_next(request)
+
         # Password authentication
         authorization = request.headers.get(
             "Authorization", ""
@@ -106,7 +124,42 @@ class DeploymentSecurityMiddleware(BaseHTTPMiddleware):
             except (ValueError, UnicodeError, binascii.Error):
                 pass
 
+        if self.local_session_mode:
+            if (
+                request.client is None
+                or request.client.host != "127.0.0.1"
+                or request.headers.get("host") != "127.0.0.1:8000"
+            ):
+                return JSONResponse(
+                    status_code=403,
+                    content={"detail": "Local testing only"}
+                )
+
+            if request.method in ("GET", "HEAD") and (
+                request.url.path == "/index.html"
+                or request.url.path.startswith("/assets/")
+            ):
+                return await call_next(request)
+
+            if request.method not in ("GET", "HEAD"):
+                if request.headers.get("origin") != "http://127.0.0.1:8000":
+                    return JSONResponse(
+                        status_code=403,
+                        content={"detail": "Invalid origin"}
+                    )
+
+            authenticated = auth.validate_session(
+                request.cookies.get(COOKIE_NAME)
+            )
+
         if not authenticated:
+
+            if self.local_session_mode:
+                return JSONResponse(
+                    status_code=401,
+                    content={"detail": "Please sign in"},
+                    headers={"Cache-Control": "no-store"}
+                )
             return JSONResponse(
                 status_code=401,
                 content={"detail": "Authentication required"},
