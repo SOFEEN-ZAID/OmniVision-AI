@@ -860,3 +860,34 @@ The application has passed manual functional testing on a Windows laptop and iPh
 ---
 
 If you find this project useful, consider giving the repository a star.
+
+
+## Live Web Demo
+
+Try OmniVision AI directly in your browser:
+
+https://sofeen-zaid.github.io/OmniVision-AI-Web/
+
+### Web Edition Features
+
+- Real-time object detection
+- Hand tracking and gesture recognition
+- OCR text recognition
+- Voice commands
+- Automatic voice speaking
+- Activity history
+- Mobile responsive interface
+
+The Web Edition runs directly in the browser
+without Docker, Python or Tailscale.
+
+### Version 9 Development
+
+- Docker CPU compatibility
+- Local authentication system
+- Offline AI model support
+- One-click application launcher
+- FastAPI backend
+
+The full Python version is designed for local use.
+Production cloud deployment remains future work.
